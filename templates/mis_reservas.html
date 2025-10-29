@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Mis Reservas</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Consultar Reservas por Email</h2>
+    </div>
+    <div class="card-body">
+        <form method="GET" class="row">
+            <div class="col-md-8">
+                <input type="email" class="form-control" name="email" 
+                       value="{{ email }}" placeholder="Ingresa tu email para ver tus reservas">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary">Buscar Reservas</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if email %}
+<div class="card mt-4">
+    <div class="card-header">
+        <h2>Reservas de {{ email }}</h2>
+    </div>
+    <div class="card-body">
+        {% if reservas %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reserva in reservas %}
+                    <tr>
+                        <td>{{ reserva.servicio_nombre }}</td>
+                        <td>{{ reserva.fecha }}</td>
+                        <td>{{ reserva.hora }}</td>
+                        <td>${{ reserva.precio }}</td>
+                        <td>
+                            <span class="badge bg-success">{{ reserva.estado }}</span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('cancelar_reserva', id=reserva.id) }}" 
+                               class="btn btn-danger btn-sm" 
+                               onclick="return confirm('¿Estás seguro de cancelar esta reserva?')">
+                                Cancelar
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No se encontraron reservas para este email.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

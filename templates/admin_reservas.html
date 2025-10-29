@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Panel de Administración</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Todas las Reservas</h2>
+    </div>
+    <div class="card-body">
+        {% if reservas %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Email</th>
+                        <th>Servicio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Fecha Reserva</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reserva in reservas %}
+                    <tr>
+                        <td>{{ reserva.id }}</td>
+                        <td>{{ reserva.usuario_nombre }}</td>
+                        <td>{{ reserva.email }}</td>
+                        <td>{{ reserva.servicio_nombre }}</td>
+                        <td>{{ reserva.fecha }}</td>
+                        <td>{{ reserva.hora }}</td>
+                        <td>${{ reserva.precio }}</td>
+                        <td>
+                            <span class="badge bg-success">{{ reserva.estado }}</span>
+                        </td>
+                        <td>{{ reserva.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No hay reservas en el sistema.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

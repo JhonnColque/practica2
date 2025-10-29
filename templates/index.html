@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Sistema de Reservas</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>Reservas para Hoy</h3>
+            </div>
+            <div class="card-body">
+                {% if reservas_hoy %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Cliente</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for reserva in reservas_hoy %}
+                            <tr>
+                                <td>{{ reserva.servicio_nombre }}</td>
+                                <td>{{ reserva.usuario_nombre }}</td>
+                                <td>{{ reserva.hora }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ reserva.estado }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No hay reservas para hoy.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>Servicios Disponibles</h3>
+            </div>
+            <div class="card-body">
+                {% for servicio in servicios %}
+                <div class="mb-3 p-3 border rounded">
+                    <h5>{{ servicio.nombre }}</h5>
+                    <p class="mb-1">{{ servicio.descripcion }}</p>
+                    <strong>Precio: bs {{ servicio.precio }}</strong>
+                </div>
+                {% endfor %}
+                <a href="{{ url_for('reservas') }}" class="btn btn-primary w-100">Hacer Reserva</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
